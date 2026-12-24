@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vanshika &amp; Jay — A Celebration of Love &amp; Tradition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --backdrop: #180f12;
+      --ivory: #fcf9f3;
+      --cream: #f4ece0;
+      --sand: #e7d8c2;
+      --maroon: #5e1d2e;
+      --maroon-deep: #2a0d19;
+      --forest: #243622;
+      --gold: #b08943;
+      --gold-light: #e0be7a;
+      --gold-line: rgba(176, 137, 67, 0.42);
+      --ink: #2b211c;
+      --muted: #66574c;
+      --frame-w: 430px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--backdrop);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #311722 0%, #180f12 60%, #120b0d 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: var(--frame-w);
+      min-height: 100vh;
+      background: var(--ivory);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(224, 190, 122, 0.16);
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Cinzel', serif; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* 3D ROYAL LETTER ENVELOPE & GANESHA WAX STAMP OPENING */
+    .intro-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      justify-content: center;
+      pointer-events: auto;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.55s, visibility 0.9s ease 1.55s;
+    }
+
+    .intro-veil.entered {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-stage {
+      position: relative;
+      width: 100%;
+      max-width: var(--frame-w);
+      height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 35%, #4a1c2d 0%, #2b0f1b 58%, #1a0910 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    .stage-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(240, 214, 150, 0.38) 1px, transparent 0),
+        radial-gradient(rgba(255, 240, 200, 0.24) 1px, transparent 0);
+      background-size: 48px 48px, 76px 76px;
+      background-position: 10px 14px, 34px 40px;
+      opacity: 0.45;
+      animation: twinkleBg 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkleBg {
+      0% { opacity: 0.28; }
+      100% { opacity: 0.62; }
+    }
+
+    .env-header-caption {
+      position: relative;
+      z-index: 6;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 22px;
+      opacity: 0.92;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .intro-veil.entered .env-header-caption {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 344px;
+      height: 238px;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      z-index: 5;
+      cursor: pointer;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.9s;
+    }
+
+    .intro-veil.entered .envelope-wrap {
+      transform: translateY(34px) scale(0.96);
+    }
+
+    /* Back pocket of envelope */
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #ede0cb 0%, #dcc9ad 100%);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(224, 190, 122, 0.35);
+      z-index: 1;
+    }
+
+    /* Inner sliding invitation letter */
+    .env-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 14px;
+      bottom: 12px;
+      border-radius: 8px;
+      background:
+        radial-gradient(rgba(176, 137, 67, 0.06) 1px, transparent 0),
+        linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%);
+      background-size: 16px 16px, 100% 100%;
+      border: 1px solid rgba(176, 137, 67, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 14px;
+      z-index: 2;
+      box-shadow: 0 6px 20px rgba(48, 30, 14, 0.14);
+      transform: translateY(0);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.48s, box-shadow 1s ease 0.48s;
+    }
+
+    .env-letter::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(176, 137, 67, 0.32);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .intro-veil.entered .env-letter {
+      transform: translateY(-142px);
+      box-shadow: 0 18px 42px rgba(24, 10, 16, 0.35);
+    }
+
+    .letter-ganesh-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .letter-couple {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 29px;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.08;
+      margin: 4px 0;
+    }
+
+    .letter-date {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Front left/right/bottom folded pocket flaps */
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .env-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(250, 244, 234, 0.98) 0%, #eadbc4 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 -2px 4px rgba(72, 48, 22, 0.12));
+    }
+
+    .env-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #f3e8d7 0%, #fcf7ee 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-top: 1px solid rgba(176, 137, 67, 0.2);
+    }
+
+    /* 3D Hinged Top Flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      z-index: 4;
+      transition: transform 0.85s cubic-bezier(0.32, 0.02, 0.22, 1) 0.12s, z-index 0s linear 0.45s;
+      pointer-events: none;
+    }
+
+    .env-flap-face {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(175deg, #fffaf2 0%, #ebd9be 100%);
+      filter: drop-shadow(0 6px 10px rgba(42, 24, 12, 0.2));
+      backface-visibility: hidden;
+    }
+
+    .env-flap-inner {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, #d7c09c 0%, #eadac1 100%);
+      transform: rotateX(180deg);
+      backface-visibility: hidden;
+    }
+
+    .intro-veil.entered .env-flap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+
+    /* Lord Ganesha Embossed Wax Stamp */
+    .ganesh-stamp-btn {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      width: 92px;
+      height: 92px;
+      border-radius: 47% 53% 49% 51% / 51% 48% 52% 49%;
+      border: none;
+      background:
+        radial-gradient(circle at 32% 26%, #b4434f 0%, #7d1f2e 52%, #4a0e19 100%);
+      box-shadow:
+        0 10px 26px rgba(24, 6, 10, 0.55),
+        inset 0 2px 5px rgba(255, 200, 195, 0.42),
+        inset 0 -4px 10px rgba(32, 4, 10, 0.55),
+        0 0 0 2px rgba(224, 190, 122, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: stampGlow 2.8s ease-in-out infinite;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .ganesh-stamp-btn::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(240, 210, 138, 0.62);
+      box-shadow: inset 0 1px 4px rgba(30, 4, 10, 0.45);
+    }
+
+    .ganesh-stamp-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .ganesh-stamp-btn svg {
+      position: relative;
+      z-index: 2;
+      color: #f4d68c;
+      filter: drop-shadow(0 1px 2px rgba(30, 4, 10, 0.55));
+    }
+
+    @keyframes stampGlow {
+      0%, 100% {
+        box-shadow:
+          0 10px 26px rgba(24, 6, 10, 0.55),
+          inset 0 2px 5px rgba(255, 200, 195, 0.42),
+          inset 0 -4px 10px rgba(32, 4, 10, 0.55),
+          0 0 0 0 rgba(224, 190, 122, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 12px 30px rgba(24, 6, 10, 0.6),
+          inset 0 2px 6px rgba(255, 210, 205, 0.52),
+          inset 0 -4px 10px rgba(32, 4, 10, 0.55),
+          0 0 0 11px rgba(224, 190, 122, 0);
+      }
+    }
+
+    .intro-veil.entered .ganesh-stamp-btn {
+      transform: translate(-50%, -50%) scale(0.72) rotate(-8deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Gold sparkle burst when stamp is tapped */
+    .sparkle-burst {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    .spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3c4, #d4a648);
+      opacity: 0;
+    }
+
+    .env-tap-prompt {
+      position: relative;
+      z-index: 6;
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: #fdf6e7;
+      letter-spacing: 0.03em;
+      transition: opacity 0.4s ease;
+    }
+
+    .env-tap-sub {
+      position: relative;
+      z-index: 6;
+      margin-top: 5px;
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(224, 190, 122, 0.8);
+      transition: opacity 0.4s ease;
+    }
+
+    .intro-veil.entered .env-tap-prompt,
+    .intro-veil.entered .env-tap-sub {
+      opacity: 0;
+    }
+
+    /* FLOATING AUDIO PILL */
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(176, 137, 67, 0.5);
+      background: rgba(42, 13, 25, 0.86);
+      color: #fdf6e7;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 0.2s ease;
+    }
+
+    .audio-pill:hover { transform: scale(1.04); }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq-bars span {
+      width: 2px;
+      height: 4px;
+      background: var(--gold-light);
+      border-radius: 2px;
+    }
+
+    .audio-pill.playing .eq-bars span:nth-child(1) { animation: eq 0.9s ease-in-out infinite; }
+    .audio-pill.playing .eq-bars span:nth-child(2) { animation: eq 0.7s ease-in-out 0.2s infinite; }
+    .audio-pill.playing .eq-bars span:nth-child(3) { animation: eq 1.05s ease-in-out 0.1s infinite; }
+
+    @keyframes eq {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    /* GLOBAL DRIFTING PETALS */
+    .ambient-petals {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--frame-w);
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .apetal {
+      position: absolute;
+      top: -18px;
+      width: 8px;
+      height: 11px;
+      border-radius: 70% 30% 60% 40%;
+      background: linear-gradient(135deg, rgba(224, 152, 168, 0.7), rgba(186, 86, 112, 0.5));
+      animation: driftDown linear infinite;
+    }
+
+    .apetal.g {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 210, 138, 0.85), rgba(176, 137, 67, 0.15));
+    }
+
+    @keyframes driftDown {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.72; }
+      88% { opacity: 0.65; }
+      100% { transform: translateY(105vh) translateX(36px) rotate(280deg); opacity: 0; }
+    }
+
+    /* SECTIONS */
+    .section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .bg-art {
+      position: absolute;
+      inset: -24px 0;
+      width: 100%;
+      height: calc(100% + 48px);
+      object-fit: cover;
+      object-position: center bottom;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .soft-fade-top::before,
+    .soft-fade-bottom::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 92px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .soft-fade-top::before {
+      top: 0;
+      background: linear-gradient(180deg, var(--ivory) 0%, rgba(252, 249, 243, 0) 100%);
+    }
+
+    .soft-fade-bottom::after {
+      bottom: 0;
+      background: linear-gradient(0deg, var(--ivory) 0%, rgba(252, 249, 243, 0) 100%);
+    }
+
+    .inner {
+      position: relative;
+      z-index: 2;
+      padding: 52px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* SCROLL FLOW REVEAL */
+    .flow {
+      opacity: 0;
+      transform: translateY(26px) scale(0.97);
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .flow.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .flow.d1 { transition-delay: 0.1s; }
+    .flow.d2 { transition-delay: 0.2s; }
+    .flow.d3 { transition-delay: 0.3s; }
+
+    /* GOLD RULE */
+    .gold-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 210px;
+      margin: 14px auto;
+    }
+
+    .gold-rule::before,
+    .gold-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .gold-rule.light::before,
+    .gold-rule.light::after {
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .gold-rule span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .gold-rule.light span { background: var(--gold-light); }
+
+    /* 1. HERO (BALANCED IN MIDDLE OF ARCH) */
+    .hero-band {
+      min-height: min(100vh, 800px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-inner {
+      width: 100%;
+      padding: 18px 26px 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 48%, rgba(252, 249, 243, 0.72) 0%, rgba(252, 249, 243, 0.0) 68%);
+    }
+
+    .hero-lotus-mark {
+      color: var(--gold);
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    .scroll-down-pill {
+      margin-top: 24px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(176, 137, 67, 0.42);
+      background: rgba(252, 249, 243, 0.86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 8px 20px 7px;
+      border-radius: 999px;
+      color: var(--forest);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(48, 32, 18, 0.08);
+      animation: scrollBounce 2.2s ease-in-out infinite;
+    }
+
+    .scroll-down-pill svg {
+      color: var(--maroon);
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    .hero-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.02;
+      color: var(--forest);
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title .hero-and {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 28px;
+      color: var(--gold);
+      margin: 2px 0;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 270px;
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(252, 249, 243, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(176, 137, 67, 0.34);
+    }
+
+    .hero-meta strong {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .hero-meta span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--maroon);
+    }
+
+    .flow-cue {
+      margin-top: 24px;
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+      animation: linePulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes linePulse {
+      0%, 100% { transform: scaleY(0.75); opacity: 0.45; transform-origin: top; }
+      50% { transform: scaleY(1.1); opacity: 1; transform-origin: top; }
+    }
+
+    /* 2. INVOCATIONS & ANNOUNCEMENT */
+    .paper-section {
+      background:
+        radial-gradient(rgba(176, 137, 67, 0.05) 1px, transparent 0),
+        linear-gradient(180deg, #fcf9f3 0%, #f7efe3 50%, #fcf9f3 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+
+    .invocation-list {
+      display: flex;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .shloka {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 315px;
+      margin: 6px auto 22px;
+    }
+
+    .announcement-card {
+      width: 100%;
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(176, 137, 67, 0.30);
+      border-radius: 26px;
+      padding: 30px 20px;
+      box-shadow: 0 14px 36px rgba(48, 32, 18, 0.06);
+      position: relative;
+    }
+
+    .announcement-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 20px;
+      border: 1px solid rgba(176, 137, 67, 0.16);
+      pointer-events: none;
+    }
+
+    .body-note {
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 305px;
+      margin: 0 auto 14px;
+    }
+
+    .parent-block {
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .parent-block strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .couple-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.08;
+      margin: 4px 0;
+    }
+
+    .weds-bridge {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--gold);
+      margin: 6px 0;
+      display: block;
+    }
+
+    .tithi-banner {
+      margin-top: 18px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(94, 29, 46, 0.06), rgba(176, 137, 67, 0.10));
+      border: 1px solid rgba(176, 137, 67, 0.24);
+      font-size: 11px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .tithi-banner strong { color: var(--maroon); }
+
+    /* 3. MORNING CEREMONIES */
+    .ceremonies-header-band { min-height: 760px; }
+    .ceremonies-header-inner { padding-top: 52px; padding-bottom: 350px; }
+
+    .section-kicker {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .section-kicker.light { color: var(--gold-light); }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.08;
+    }
+
+    .section-heading.light { color: #fdf6e7; }
+
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section-sub.light { color: rgba(253, 246, 231, 0.85); }
+
+    .thread-timeline {
+      position: relative;
+      width: 100%;
+      margin-top: 12px;
+      padding-left: 24px;
+      text-align: left;
+    }
+
+    .thread-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 14px;
+      bottom: 14px;
+      width: 1.5px;
+      background: linear-gradient(180deg, var(--gold), rgba(176, 137, 67, 0.25));
+    }
+
+    .ritual-card {
+      position: relative;
+      background: rgba(255, 253, 249, 0.90);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(176, 137, 67, 0.30);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(48, 32, 18, 0.06);
+    }
+
+    .ritual-card:last-child { margin-bottom: 0; }
+
+    .ritual-card::before {
+      content: '';
+      position: absolute;
+      left: -21px;
+      top: 20px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--maroon);
+      border: 2px solid var(--ivory);
+      box-shadow: 0 0 0 1.5px var(--gold);
+    }
+
+    .ritual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .ritual-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .ritual-time {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--maroon);
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(94, 29, 46, 0.08);
+    }
+
+    .ritual-meaning {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .ritual-detail {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.48;
+    }
+
+    /* EVENT BANDS */
+    .pithi-band { min-height: 740px; }
+    .pithi-inner { padding-top: 56px; padding-bottom: 345px; }
+
+    .garba-band { min-height: 750px; background: var(--maroon-deep); }
+    .garba-inner { padding-top: 66px; padding-bottom: 360px; }
+
+    .hastmelap-band { min-height: 790px; }
+    .hastmelap-inner { padding-top: 54px; padding-bottom: 375px; }
+
+    .feature-glass {
+      width: 100%;
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(176, 137, 67, 0.34);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(42, 26, 14, 0.09);
+    }
+
+    .feature-glass.dark {
+      background: rgba(34, 10, 22, 0.68);
+      border-color: rgba(224, 190, 122, 0.42);
+      color: #fdf6e7;
+    }
+
+    .date-chip {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(94, 29, 46, 0.08);
+      margin-bottom: 8px;
+    }
+
+    .date-chip.gold {
+      color: var(--gold-light);
+      background: rgba(224, 190, 122, 0.16);
+    }
+
+    .big-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 33px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.05;
+    }
+
+    .big-time.gold { color: var(--gold-light); }
+
+    .venue-lines {
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .venue-lines.light { color: rgba(253, 246, 231, 0.90); }
+    .venue-lines strong { color: var(--ink); }
+    .venue-lines.light strong { color: #fdf6e7; }
+
+    .inline-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 13px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(36, 54, 34, 0.28);
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--forest);
+      transition: transform 0.2s ease;
+    }
+
+    .inline-action:hover { transform: translateY(-1px); }
+
+    .inline-action.gold {
+      background: rgba(224, 190, 122, 0.2);
+      border-color: rgba(224, 190, 122, 0.6);
+      color: #fdf6e7;
+    }
+
+    .wedding-pair {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 8px 0 12px;
+    }
+
+    .wedding-pair-sep {
+      width: 1px;
+      height: 58px;
+      background: rgba(176, 137, 67, 0.35);
+    }
+
+    /* 4. FAMILIES & SWEET REMINDER */
+    .family-card {
+      width: 100%;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid rgba(176, 137, 67, 0.28);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(48, 32, 18, 0.05);
+    }
+
+    .family-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      text-align: left;
+      margin-top: 12px;
+    }
+
+    .family-grid p {
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .family-wish {
+      margin-top: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    .reminder-box {
+      width: 100%;
+      border-radius: 22px;
+      padding: 22px 18px;
+      background: linear-gradient(155deg, #4b182a 0%, #2d0f1d 100%);
+      color: #fdf6e7;
+      border: 1px solid rgba(224, 190, 122, 0.38);
+      box-shadow: 0 14px 34px rgba(42, 13, 25, 0.25);
+    }
+
+    .reminder-q {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.38;
+      color: var(--gold-light);
+      margin-top: 10px;
+    }
+
+    .reminder-by {
+      font-size: 10.5px;
+      color: rgba(253, 246, 231, 0.88);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* 5. COUNTDOWN & VENUE LOCATION */
+    .rsvp-band { min-height: 780px; }
+    .rsvp-inner { padding-top: 56px; padding-bottom: 110px; }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+      margin: 18px 0 22px;
+    }
+
+    .cd-tile {
+      background: rgba(255, 253, 249, 0.90);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(176, 137, 67, 0.35);
+      border-radius: 14px;
+      padding: 12px 4px;
+      box-shadow: 0 6px 18px rgba(36, 54, 34, 0.08);
+    }
+
+    .cd-val {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .cd-unit {
+      display: block;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+      max-width: 318px;
+      margin-top: 4px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      max-width: 318px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .cta-btn.primary {
+      border: none;
+      background: linear-gradient(135deg, #682135, #471423);
+      color: #fdf6e7;
+      box-shadow: 0 8px 22px rgba(71, 20, 35, 0.28);
+    }
+
+    .cta-btn:hover { transform: translateY(-1px); }
+
+    .contacts-panel {
+      width: 100%;
+      margin-top: 22px;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(176, 137, 67, 0.32);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: left;
+    }
+
+    .addr-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(176, 137, 67, 0.3);
+      font-size: 10.5px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .addr-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .addr-item strong { display: block; color: var(--forest); font-size: 11px; margin-bottom: 2px; }
+
+    .mini-actions { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+
+    .mini-chip {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--maroon);
+      text-decoration: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 29, 46, 0.28);
+      background: rgba(255, 253, 249, 0.85);
+      cursor: pointer;
+    }
+
+    .song-note {
+      margin-top: 16px;
+      font-size: 9.5px;
+      color: var(--forest);
+      background: rgba(255, 253, 249, 0.85);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--maroon-deep);
+      color: #fdf6e7;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid rgba(224, 190, 122, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1500;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Place your licensed "ishq-hai.mp3" in the same folder when hosting on Vercel/Netlify -->
+  <audio id="customAudio" preload="metadata" src="ishq-hai.mp3"></audio>
+  <input type="file" id="songFileInput" accept="audio/*" style="display:none;" aria-label="Load song MP3 file" />
+
+  <!-- 3D LETTER ENVELOPE & GANESHA WAX STAMP OPENING -->
+  <div class="intro-veil" id="introVeil" role="dialog" aria-label="Tap Ganesh stamp to open wedding invitation">
+    <div class="intro-stage">
+      <div class="stage-stars" aria-hidden="true"></div>
+      <div class="env-header-caption">|| Shree Ganeshay Namah ||</div>
+
+      <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Tap to open letter">
+        <div class="env-back"></div>
+
+        <div class="env-letter" aria-hidden="true">
+          <div class="letter-ganesh-text">Shri Ganesha</div>
+          <div class="letter-couple">Vanshika &amp; Jay</div>
+          <div class="letter-date">28 &amp; 29 January 2027</div>
+        </div>
+
+        <div class="env-pocket"></div>
+
+        <div class="env-flap">
+          <div class="env-flap-face"></div>
+          <div class="env-flap-inner"></div>
+        </div>
+
+        <button type="button" class="ganesh-stamp-btn" id="enterBtn" aria-label="Tap Lord Ganesha stamp to open invitation">
+          <!-- Reverent embossed Shri Ganesha emblem SVG -->
+          <svg width="50" height="50" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Crown / Mukut -->
+            <path d="M24 16 L32 7 L40 16"/>
+            <path d="M22 18 H42"/>
+            <!-- Forehead Tilak -->
+            <path d="M32 18 V24" stroke-width="1.8"/>
+            <path d="M28 21 Q32 23.5 36 21" stroke-width="1.5"/>
+            <!-- Left & Right Ears -->
+            <path d="M21 21 C12 20, 10 31, 16 36 C19 38, 22 36, 23 32"/>
+            <path d="M43 21 C52 20, 54 31, 48 36 C45 38, 42 36, 41 32"/>
+            <!-- Head & Curved Trunk -->
+            <path d="M22 21 C22 16, 42 16, 42 21"/>
+            <path d="M27 28 C27 36, 25 46, 30 51 C34 55, 42 54, 41 48 C40 44, 35 44, 34 48"/>
+            <path d="M37 28 C37 33, 35 37, 31 39"/>
+            <!-- Eyes -->
+            <circle cx="26.5" cy="25.5" r="1.3" fill="currentColor" stroke="none"/>
+            <circle cx="37.5" cy="25.5" r="1.3" fill="currentColor" stroke="none"/>
+            <!-- Tusk -->
+            <path d="M25 34 L21 37" stroke-width="1.9"/>
+            <!-- Base flourish -->
+            <path d="M20 57 Q32 54 44 57" stroke-width="1.6"/>
+          </svg>
+        </button>
+
+        <div class="sparkle-burst" id="sparkleBurst" aria-hidden="true"></div>
+      </div>
+
+      <div class="env-tap-prompt">Tap the Ganesh stamp to open</div>
+      <div class="env-tap-sub">Vanshika weds Jay • Mumbai</div>
+    </div>
+  </div>
+
+  <!-- FLOATING SONG / MELODY CONTROLS -->
+  <div style="position:fixed; bottom:18px; right:max(14px, calc((100vw - var(--frame-w)) / 2 + 14px)); z-index:80; display:flex; align-items:center; gap:6px;">
+    <button type="button" class="audio-pill" id="loadSongBtn" style="position:static; padding:8px 10px;" title="Load your ishq-hai.mp3 file for preview" aria-label="Load MP3 file">MP3</button>
+    <button type="button" class="audio-pill" id="audioPill" style="position:static;" aria-label="Toggle Ishq Hai or fallback melody">
+      <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="audioLabel">Play Song</span>
+    </button>
+  </div>
+
+  <!-- CONTINUOUS DRIFTING PETALS -->
+  <div class="ambient-petals" id="ambientPetals" aria-hidden="true"></div>
+
+  <!-- MAIN CONTINUOUS PORTRAIT INVITATION -->
+  <main class="phone-frame" id="inviteRoot">
+
+    <!-- 1. HERO -->
+    <section class="section hero-band soft-fade-bottom" id="hero">
+      <img class="bg-art parallax" data-speed="0.16" src="assets/hero.jpg" alt="" />
+      <div class="inner hero-inner">
+        <div class="hero-lotus-mark flow" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 10 C25 22, 25 36, 32 46 C39 36, 39 22, 32 10 Z"/>
+            <path d="M32 46 C22 40, 14 29, 16 18 C24 22, 29 33, 32 46 Z"/>
+            <path d="M32 46 C42 40, 50 29, 48 18 C40 22, 35 33, 32 46 Z"/>
+            <path d="M32 46 C18 46, 8 40, 6 30 C16 30, 25 37, 32 46 Z"/>
+            <path d="M32 46 C46 46, 56 40, 58 30 C48 30, 39 37, 32 46 Z"/>
+          </svg>
+        </div>
+        <div class="hero-tag flow">With the Blessings of Our Families</div>
+        <div class="gold-rule flow d1" style="margin:6px auto 12px; max-width:160px;"><span></span></div>
+        <h1 class="hero-title flow d1" style="font-size:52px;">
+          Vanshika
+          <span class="hero-and">weds</span>
+          Jay
+        </h1>
+        <div class="gold-rule flow d2" style="margin:12px auto 8px; max-width:160px;"><span></span></div>
+        <p class="hero-subtitle flow d2">
+          Two hearts, two families, united in love, faith, and timeless tradition.
+        </p>
+        <div class="hero-meta flow d3">
+          <strong>28 &amp; 29 January 2027</strong>
+          <span>Bhayandar West &amp; Kandivali West, Mumbai</span>
+        </div>
+        <button type="button" class="scroll-down-pill flow d3" id="scrollDownBtn" aria-label="Scroll down to view invitation">
+          <span>Scroll Down</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. INVOCATIONS & FORMAL ANNOUNCEMENT -->
+    <section class="section paper-section" id="announcement">
+      <div class="inner">
+        <div class="invocation-list flow">
+          <span>Shri Ganesha</span>
+        </div>
+
+        <p class="shloka flow d1">
+          “O mighty Lord with a curved trunk, whose brilliance equals ten million suns, please remove all obstacles from my undertakings, always.”
+        </p>
+
+        <div class="announcement-card flow d2">
+          <p class="body-note">
+            With heartfelt joy, we announce that, by the infinite grace of our most compassionate family deity (Kuldevi),
+          </p>
+
+          <p class="parent-block">
+            The beloved daughter of<br />
+            <strong>Mrs. Sonalben Bharat Solanki</strong> &amp; <strong>Mr. Bharat Mansukhlal Solanki</strong>
+          </p>
+          <div class="couple-name">Vanshika</div>
+          <span class="weds-bridge">Auspicious Wedding with</span>
+          <div class="couple-name">Jay</div>
+          <p class="parent-block" style="margin-top:4px;">
+            Beloved son of<br />
+            <strong>Mrs. Rinaben Niteshbhai Vadhel</strong> &amp; <strong>Mr. Niteshbhai Nanjibhai Vadhel</strong>
+          </p>
+
+          <div class="tithi-banner">
+            Scheduled for the auspicious day of<br />
+            <strong>Friday, 29 January 2027</strong><br />
+            Posh Vad Atham (the eighth day of the waning moon)<br />
+            <strong>Vikram Samvat 2083</strong><br /><br />
+            We cordially invite you to bless the newlyweds and share in our joy on this precious and memorable occasion.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MORNING SACRED CEREMONIES (ALL 3 PROPERLY LISTED) -->
+    <section class="section ceremonies-header-band soft-fade-top soft-fade-bottom" id="morning-rituals">
+      <img class="bg-art parallax" data-speed="0.14" src="assets/morning-ceremonies.jpg" alt="" />
+      <div class="inner ceremonies-header-inner">
+        <div class="section-kicker flow">Thursday • Posh Vad 7 • 28 January 2027</div>
+        <h2 class="section-heading flow d1">Auspicious Ceremonies</h2>
+        <div class="section-sub flow d1">Sacred Morning Rituals</div>
+        <div class="gold-rule flow d2"><span></span></div>
+
+        <div class="thread-timeline flow d2">
+          <div class="ritual-card">
+            <div class="ritual-top">
+              <div class="ritual-name">Shri Ganesh Sthapana</div>
+              <div class="ritual-time">11:30 AM</div>
+            </div>
+            <div class="ritual-meaning">Installation of Lord Ganesha</div>
+            <div class="ritual-detail">Thursday, Posh Vad 7 • 28 January 2027<br />Residence, Bhayandar West</div>
+          </div>
+
+          <div class="ritual-card">
+            <div class="ritual-top">
+              <div class="ritual-name">Mandap Muhurat</div>
+              <div class="ritual-time">11:35 AM</div>
+            </div>
+            <div class="ritual-meaning">Wedding pavilion ceremony</div>
+            <div class="ritual-detail">Thursday, Posh Vad 7 • 28 January 2027<br />Residence, Bhayandar West</div>
+          </div>
+
+          <div class="ritual-card">
+            <div class="ritual-top">
+              <div class="ritual-name">Griha Shanti</div>
+              <div class="ritual-time">11:45 AM</div>
+            </div>
+            <div class="ritual-meaning">Peace and blessings ceremony</div>
+            <div class="ritual-detail">Thursday, Posh Vad 7 • 28 January 2027<br />Residence, Bhayandar West<br /><strong style="color:var(--maroon);">Followed by lunch</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KANYA PITHI -->
+    <section class="section pithi-band soft-fade-top soft-fade-bottom" id="kanya-pithi">
+      <img class="bg-art parallax" data-speed="0.14" src="assets/kanya-pithi.jpg" alt="" />
+      <div class="inner pithi-inner">
+        <div class="section-kicker flow">Day One • Afternoon</div>
+        <h2 class="section-heading flow d1">Kanya Pithi</h2>
+        <div class="section-sub flow d1">Bride’s turmeric ceremony</div>
+        <div class="gold-rule flow d2"><span></span></div>
+
+        <div class="feature-glass flow d2">
+          <div class="date-chip">Thursday, Posh Vad 7 • 28 Jan 2027</div>
+          <div class="big-time">4:30 PM</div>
+          <div class="venue-lines">
+            <strong>Mahavir Hall</strong>, 1st floor,<br />
+            opposite Ram Bhavan, Station Road,<br />
+            Bhayandar West, Mumbai<br />
+            <strong style="color:var(--maroon); display:inline-block; margin-top:4px;">Followed by snacks</strong>
+          </div>
+          <a class="inline-action" href="https://www.google.com/maps/search/?api=1&query=Mahavir+Hall+Station+Road+Bhayandar+West+Mumbai" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Open Map
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RAAS GARBA -->
+    <section class="section garba-band" id="raas-garba">
+      <img class="bg-art parallax" data-speed="0.14" src="assets/raas-garba.jpg" alt="" />
+      <div class="inner garba-inner">
+        <div class="section-kicker light flow">Day One • Evening</div>
+        <h2 class="section-heading light flow d1">Raas Garba</h2>
+        <div class="section-sub light flow d1">An evening of rhythm, music &amp; joy</div>
+        <div class="gold-rule light flow d2"><span></span></div>
+
+        <div class="feature-glass dark flow d2">
+          <div class="date-chip gold">Thursday, Posh Vad 7 • 28 Jan 2027</div>
+          <div class="big-time gold">8:30 PM</div>
+          <div class="venue-lines light">
+            <strong>Mahavir Hall</strong>, Bhayandar West<br />
+            <strong style="color:var(--gold-light); display:inline-block; margin-top:4px;">Followed by dinner</strong>
+          </div>
+          <a class="inline-action gold" href="https://www.google.com/maps/search/?api=1&query=Mahavir+Hall+Station+Road+Bhayandar+West+Mumbai" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Open Map
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HASTMELAP & WEDDING LUNCHEON -->
+    <section class="section hastmelap-band soft-fade-bottom" id="hastmelap">
+      <img class="bg-art parallax" data-speed="0.12" src="assets/hastmelap.jpg" alt="" />
+      <div class="inner hastmelap-inner">
+        <div class="section-kicker flow">Day Two • Friday • Posh Vad 8</div>
+        <h2 class="section-heading flow d1">Hastmelap</h2>
+        <div class="section-sub flow d1">Wedding ceremony (joining of hands)</div>
+        <div class="gold-rule flow d2"><span></span></div>
+
+        <div class="feature-glass flow d2">
+          <div class="date-chip">Friday, 29 January 2027</div>
+          <div class="wedding-pair">
+            <div>
+              <div style="font-size:9.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--maroon);">Hastmelap</div>
+              <div class="big-time" style="font-size:29px; margin-top:2px;">12:52 PM</div>
+              <div style="font-size:10px; color:var(--muted);">Joining of hands</div>
+            </div>
+            <div class="wedding-pair-sep"></div>
+            <div>
+              <div style="font-size:9.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--maroon);">Luncheon</div>
+              <div class="big-time" style="font-size:29px; margin-top:2px;">1:30 PM</div>
+              <div style="font-size:10px; color:var(--muted);">Cordially invited</div>
+            </div>
+          </div>
+          <div class="venue-lines" style="padding-top:10px; border-top:1px dashed rgba(176,137,67,0.32);">
+            <strong>Shri Shyam Satsang Bhavan, Mumbai</strong><br />
+            Mahavir Nagar, Ekta Nagar, Shamji Bapu Marg,<br />
+            Link Road, Kandivali (West), Mumbai - 67
+          </div>
+          <a class="inline-action" href="https://www.google.com/maps/search/?api=1&query=Shri+Shyam+Satsang+Bhavan+Mahavir+Nagar+Kandivali+West+Mumbai" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Venue Map
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAMILIES & SWEET REMINDER -->
+    <section class="section paper-section" id="families">
+      <div class="inner" style="padding-top:42px; padding-bottom:42px;">
+        <div class="family-card flow">
+          <div class="section-kicker">With Love &amp; Blessings</div>
+          <h3 class="font-serif" style="font-size:28px; font-weight:600; color:var(--forest);">The Solanki Family</h3>
+          <div class="family-grid">
+            <p>Late Laxmidas Kalyanji Solanki</p>
+            <p>Late Jamkuben Laxmidas Solanki</p>
+            <p>Late Mansukhlal Laxmidas Solanki</p>
+            <p>Late Ranjanben Mansukhlal Solanki</p>
+            <p>Mr. Bharat Mansukhlal Solanki</p>
+            <p>Mrs. Sonalben Bharat Solanki</p>
+            <p>Mr. Anil Mansukhlal Solanki</p>
+            <p>Mrs. Kunjalben Anil Solanki</p>
+            <p>Mr. Jash Anil Solanki</p>
+            <p>Ms. Himani Anil Solanki</p>
+            <p>Mr. Vinit Bharat Solanki</p>
+          </div>
+          <div class="family-wish">Jai Shri Krishna and Jai Swaminarayan from the entire Solanki family.</div>
+        </div>
+
+        <div class="family-card flow d1">
+          <div class="section-kicker">The Jadav Family</div>
+          <h3 class="font-serif" style="font-size:28px; font-weight:600; color:var(--forest);">Bride’s Maternal Family</h3>
+          <div class="family-grid">
+            <p>Mr. Sureshbhai Krishnalal Jadav</p>
+            <p>Mrs. Ranjanben Sureshbhai Jadav</p>
+            <p>Mr. Chandrakant Sureshbhai Jadav</p>
+            <p>Mrs. Varsha Chandrakant Jadav</p>
+            <p>Mr. Jayeshbhai Babubhai Jadav</p>
+            <p>Mrs. Jugnaben Jayeshbhai Jadav</p>
+            <p>Mr. Tarakbhai Vijaykumar Jadav</p>
+            <p>Mrs. Pinky Tarakbhai Jadav</p>
+            <p>Mr. Devansh Chandrakant Jadav</p>
+            <p>Mr. Aarav Chandrakant Jadav</p>
+          </div>
+          <div class="family-wish">Jai Shri Krishna from the entire Jadav family.</div>
+        </div>
+
+        <div class="reminder-box flow d2">
+          <div class="section-kicker light">A Sweet Little Reminder</div>
+          <div class="gold-rule light" style="margin:6px auto 10px; max-width:130px;"><span></span></div>
+          <p class="reminder-q">“Please don’t forget to come to my elder sister’s wedding!”</p>
+          <p class="reminder-by">Vinit, Jash, Himani, Devansh, Aarav, Mithu</p>
+
+          <p class="reminder-q" style="margin-top:16px;">“Please don’t forget to come to my darling daughter’s wedding!”</p>
+          <p class="reminder-by">Sonal Mummy, Bharat Papa, Anil Kaka, Kunjal Kaki, Vinitbhai Solanki</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COUNTDOWN, RSVP & CONTACTS -->
+    <section class="section rsvp-band soft-fade-top" id="rsvp">
+      <img class="bg-art parallax" data-speed="0.1" src="assets/countdown-venue.jpg" alt="" />
+      <div class="inner rsvp-inner">
+        <div class="section-kicker flow">Join Us in Mumbai</div>
+        <h2 class="section-heading font-display flow d1" style="font-size:28px; letter-spacing:0.12em;">Countdown &amp; Venue</h2>
+        <div class="section-sub flow d1">Hastmelap • Friday, 29 January 2027</div>
+
+        <div class="countdown-grid flow d2" aria-label="Countdown to Hastmelap">
+          <div class="cd-tile"><span class="cd-val" id="cdD">--</span><span class="cd-unit">Days</span></div>
+          <div class="cd-tile"><span class="cd-val" id="cdH">--</span><span class="cd-unit">Hrs</span></div>
+          <div class="cd-tile"><span class="cd-val" id="cdM">--</span><span class="cd-unit">Min</span></div>
+          <div class="cd-tile"><span class="cd-val" id="cdS">--</span><span class="cd-unit">Sec</span></div>
+        </div>
+
+        <div class="quick-links flow d2">
+          <a class="cta-btn primary" href="https://www.google.com/maps/search/?api=1&query=Shri+Shyam+Satsang+Bhavan+Mahavir+Nagar+Kandivali+West+Mumbai" target="_blank" rel="noopener noreferrer">
+            Get Venue Location
+          </a>
+        </div>
+
+        <div class="contacts-panel flow d3">
+          <div class="section-kicker" style="text-align:center; margin-bottom:6px;">Venue &amp; Family Contacts</div>
+
+          <div class="addr-item">
+            <strong>Auspicious Wedding Venue — Shri Shyam Satsang Bhavan</strong>
+            Mahavir Nagar, Ekta Nagar, Shamji Bapu Marg, Link Road, Kandivali (West), Mumbai - 67
+            <div class="mini-actions">
+              <a class="mini-chip" href="tel:+918779747210">Call 8779747210</a>
+              <button type="button" class="mini-chip copy-trigger" data-num="8779747210">Copy</button>
+            </div>
+          </div>
+
+          <div class="addr-item">
+            <strong>Mr. Vinit Bharat Solanki (Bhayandar West)</strong>
+            Shrinath Darshan Co-op. Housing Society, 3, Vinayak Mandir Road, B-1, Bhayandar (West) - 401101
+            <div class="mini-actions">
+              <a class="mini-chip" href="tel:+919833926279">Call 9833926279</a>
+              <button type="button" class="mini-chip copy-trigger" data-num="9833926279">Copy</button>
+            </div>
+          </div>
+
+          <div class="addr-item">
+            <strong>Mr. Bharat Mansukhlal Solanki (Mumbai)</strong>
+            130, 3rd Kumbharwada, Ramji Building, 3rd floor, Room No. 17, Mumbai - 400004
+            <div class="mini-actions">
+              <a class="mini-chip" href="tel:+918779747210">Call 8779747210</a>
+              <button type="button" class="mini-chip copy-trigger" data-num="8779747210">Copy</button>
+            </div>
+          </div>
+
+          <div class="addr-item">
+            <strong>Mr. Bharat Mansukhlal Solanki (Surat)</strong>
+            Narayan Niketan Apartment, Ground floor, Soni Faliya, Surat
+          </div>
+        </div>
+
+        <div class="song-note flow d3">With warmest regards — The Solanki &amp; Vadhel Families</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const toast = document.getElementById('toast');
+      let toastT = null;
+      function notify(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastT) clearTimeout(toastT);
+        toastT = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      /* =========================================
+         AUDIO: CUSTOM MP3 (MAIN LYRICS) + FALLBACK MELODY
+         ========================================= */
+      let ctx = null;
+      let master = null;
+      let isPlaying = false;
+      let loopTimer = null;
+      let beat = 0;
+
+      const audioPill = document.getElementById('audioPill');
+      const audioLabel = document.getElementById('audioLabel');
+      const customAudio = document.getElementById('customAudio');
+      const loadSongBtn = document.getElementById('loadSongBtn');
+      const songFileInput = document.getElementById('songFileInput');
+
+      // Adjust this value (in seconds) if your audio edit enters the main lyrics slightly earlier/later
+      const SONG_START_SECONDS = 28;
+      let usingCustomAudio = true;
+      let customAudioFailed = false;
+      let seekedToLyrics = false;
+
+      function seekToMainLyrics() {
+        if (!customAudio || seekedToLyrics) return;
+        try {
+          if (customAudio.duration && customAudio.duration > SONG_START_SECONDS + 2) {
+            customAudio.currentTime = SONG_START_SECONDS;
+            seekedToLyrics = true;
+          }
+        } catch (err) {}
+      }
+
+      if (customAudio) {
+        customAudio.addEventListener('loadedmetadata', () => seekToMainLyrics());
+        customAudio.addEventListener('ended', () => {
+          try {
+            customAudio.currentTime = (customAudio.duration > SONG_START_SECONDS + 2) ? SONG_START_SECONDS : 0;
+            customAudio.play().catch(() => {});
+          } catch (err) {}
+        });
+        customAudio.addEventListener('error', () => {
+          if (!usingCustomAudio) customAudioFailed = true;
+        });
+      }
+
+      loadSongBtn.addEventListener('click', () => songFileInput.click());
+      songFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const objUrl = URL.createObjectURL(file);
+        seekedToLyrics = false;
+        customAudio.src = objUrl;
+        customAudioFailed = false;
+        usingCustomAudio = true;
+        if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+        customAudio.play().then(() => {
+          seekToMainLyrics();
+          isPlaying = true;
+          audioPill.classList.add('playing');
+          audioLabel.textContent = 'Ishq Hai';
+          notify('Starting from main lyrics (' + SONG_START_SECONDS + 's)');
+        }).catch(() => notify('Tap Play Song to start audio'));
+      });
+
+      const chords = [
+        [146.83, 220.00, 261.63, 329.63],
+        [116.54, 174.61, 233.08, 293.66],
+        [174.61, 220.00, 261.63, 349.23],
+        [130.81, 196.00, 261.63, 329.63]
+      ];
+      const fluteLine = [
+        440.00, 0, 523.25, 587.33,   523.25, 0, 440.00, 392.00,
+        349.23, 0, 440.00, 523.25,   440.00, 0, 349.23, 0,
+        392.00, 0, 440.00, 523.25,   587.33, 0, 523.25, 440.00,
+        392.00, 0, 349.23, 329.63,   293.66, 0, 0, 0
+      ];
+
+      function playPianoNote(freq, start, dur, vol) {
+        if (!ctx || !master) return;
+        const osc = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = 'triangle';
+        over.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        over.frequency.setValueAtTime(freq * 2, start);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1100, start);
+        filter.frequency.exponentialRampToValueAtTime(340, start + dur);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(vol, start + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        const overGain = ctx.createGain();
+        overGain.gain.setValueAtTime(vol * 0.22, start);
+        osc.connect(filter);
+        over.connect(overGain);
+        overGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+        osc.start(start);
+        over.start(start);
+        osc.stop(start + dur + 0.05);
+        over.stop(start + dur + 0.05);
+      }
+
+      function playFluteNote(freq, start, dur) {
+        if (!ctx || !master || freq <= 0) return;
+        const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        lfo.type = 'sine';
+        lfo.frequency.setValueAtTime(4.8, start);
+        lfoGain.gain.setValueAtTime(2.6, start);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.068, start + 0.22);
+        gain.gain.setValueAtTime(0.055, start + Math.max(0.25, dur - 0.35));
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(start);
+        lfo.start(start);
+        osc.stop(start + dur + 0.06);
+        lfo.stop(start + dur + 0.06);
+      }
+
+      function scheduleStep() {
+        if (!isPlaying || !ctx || ctx.state !== 'running') return;
+        const now = ctx.currentTime;
+        const stepInBar = beat % 8;
+        const chordIdx = Math.floor((beat % 32) / 8);
+        const chord = chords[chordIdx];
+        if (stepInBar === 0) {
+          chord.forEach((f, idx) => playPianoNote(f, now + idx * 0.06, 3.6, 0.036));
+        }
+        const arpNote = chord[stepInBar % chord.length];
+        playPianoNote(arpNote * (stepInBar >= 4 ? 2 : 1), now, 1.45, 0.032);
+        const fl = fluteLine[beat % fluteLine.length];
+        if (fl > 0) playFluteNote(fl, now + 0.04, 1.35);
+        beat++;
+      }
+
+      function startMelody() {
+        if (customAudio && !customAudioFailed && usingCustomAudio && customAudio.src) {
+          seekToMainLyrics();
+          customAudio.play().then(() => {
+            if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+            isPlaying = true;
+            audioPill.classList.add('playing');
+            audioLabel.textContent = 'Ishq Hai';
+          }).catch(() => {
+            customAudioFailed = true;
+            startSynthFallback();
+          });
+          return;
+        }
+        startSynthFallback();
+      }
+
+      function startSynthFallback() {
+        try {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            ctx = new AC();
+            master = ctx.createGain();
+            master.gain.setValueAtTime(0.75, ctx.currentTime);
+            master.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') ctx.resume();
+          if (loopTimer) clearInterval(loopTimer);
+          isPlaying = true;
+          audioPill.classList.add('playing');
+          audioLabel.textContent = 'Melody On';
+          scheduleStep();
+          loopTimer = setInterval(scheduleStep, 440);
+        } catch (err) {}
+      }
+
+      function stopMelody() {
+        isPlaying = false;
+        if (customAudio && !customAudio.paused) customAudio.pause();
+        if (loopTimer) clearInterval(loopTimer);
+        loopTimer = null;
+        audioPill.classList.remove('playing');
+        audioLabel.textContent = 'Play Song';
+      }
+
+      audioPill.addEventListener('click', () => {
+        if (isPlaying) {
+          stopMelody();
+          notify('Melody paused');
+        } else {
+          startMelody();
+          notify('Playing slow romantic melody');
+        }
+      });
+
+      /* =========================================
+         OPENING SILK ARCH REVEAL
+         ========================================= */
+      const veil = document.getElementById('introVeil');
+      const enterBtn = document.getElementById('enterBtn');
+      let entered = false;
+
+      const envelopeWrap = document.getElementById('envelopeWrap');
+      const sparkleBurst = document.getElementById('sparkleBurst');
+
+      function fireSparkles() {
+        if (!sparkleBurst) return;
+        sparkleBurst.innerHTML = '';
+        for (let i = 0; i < 16; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'spark';
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.25;
+          const dist = 56 + Math.random() * 58;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist;
+          sp.animate([
+            { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+            { transform: `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(0.15)`, opacity: 0 }
+          ], { duration: 720 + Math.random() * 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+          sparkleBurst.appendChild(sp);
+        }
+      }
+
+      function enterSite() {
+        if (entered) return;
+        entered = true;
+        fireSparkles();
+        veil.classList.add('entered');
+        startMelody();
+        setTimeout(() => {
+          document.querySelectorAll('#hero .flow').forEach(el => el.classList.add('in'));
+        }, 1680);
+      }
+
+      enterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        enterSite();
+      });
+      if (envelopeWrap) {
+        envelopeWrap.addEventListener('click', enterSite);
+        envelopeWrap.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            enterSite();
+          }
+        });
+      }
+
+      const scrollDownBtn = document.getElementById('scrollDownBtn');
+      if (scrollDownBtn) {
+        scrollDownBtn.addEventListener('click', () => {
+          const target = document.getElementById('announcement');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      /* =========================================
+         CONTINUOUS AMBIENT DRIFTING PETALS
+         ========================================= */
+      const petalsHost = document.getElementById('ambientPetals');
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'apetal' + (i % 3 === 0 ? ' g' : '');
+        el.style.left = (Math.random() * 96) + '%';
+        el.style.animationDuration = (9 + Math.random() * 8).toFixed(2) + 's';
+        el.style.animationDelay = (-Math.random() * 14).toFixed(2) + 's';
+        el.style.transform = 'scale(' + (0.7 + Math.random() * 0.6).toFixed(2) + ')';
+        petalsHost.appendChild(el);
+      }
+
+      /* =========================================
+         FLOWING SCROLL REVEAL + SUBTLE PARALLAX
+         ========================================= */
+      const flowObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            flowObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.flow').forEach(el => flowObs.observe(el));
+
+      const parallaxEls = Array.from(document.querySelectorAll('.parallax'));
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const vh = window.innerHeight || 760;
+          parallaxEls.forEach(img => {
+            const rect = img.parentElement.getBoundingClientRect();
+            if (rect.bottom > -60 && rect.top < vh + 60) {
+              const speed = parseFloat(img.getAttribute('data-speed')) || 0.12;
+              const offset = (rect.top - vh * 0.25) * speed * -0.4;
+              const clamped = Math.max(-22, Math.min(22, offset));
+              img.style.transform = 'translate3d(0, ' + clamped.toFixed(1) + 'px, 0)';
+            }
+          });
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* =========================================
+         COUNTDOWN TO HASTMELAP (29 JAN 2027)
+         ========================================= */
+      const targetMs = new Date('2027-01-29T12:52:00+05:30').getTime();
+      const cdD = document.getElementById('cdD');
+      const cdH = document.getElementById('cdH');
+      const cdM = document.getElementById('cdM');
+      const cdS = document.getElementById('cdS');
+
+      function tickCountdown() {
+        const diff = Math.max(0, targetMs - Date.now());
+        cdD.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        cdH.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        cdM.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        cdS.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      /* =========================================
+         COPY PHONE NUMBERS
+         ========================================= */
+      document.querySelectorAll('.copy-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-num');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(() => notify('Copied ' + val)).catch(() => fallbackCopy(val));
+          } else {
+            fallbackCopy(val);
+          }
+        });
+      });
+
+      function fallbackCopy(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          notify('Copied ' + txt);
+        } catch (err) {
+          notify('Phone: ' + txt);
+        }
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>
