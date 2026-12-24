@@ -1247,9 +1247,8 @@
 </head>
 <body>
 
-  <!-- Place your licensed "ishq-hai.mp3" in the same folder when hosting on Vercel/Netlify -->
-  <audio id="customAudio" preload="metadata" src="ishq-hai.mp3"></audio>
-  <input type="file" id="songFileInput" accept="audio/*" style="display:none;" aria-label="Load song MP3 file" />
+  <!-- The bundled song starts at the main lyrics and loops from the beginning. -->
+  <audio id="customAudio" loop preload="auto" src="ishq-hai.mp3"></audio>
 
   <!-- 3D LETTER ENVELOPE & GANESHA WAX STAMP OPENING -->
   <div class="intro-veil" id="introVeil" role="dialog" aria-label="Tap Ganesh stamp to open wedding invitation">
@@ -1309,10 +1308,9 @@
 
   <!-- FLOATING SONG / MELODY CONTROLS -->
   <div style="position:fixed; bottom:18px; right:max(14px, calc((100vw - var(--frame-w)) / 2 + 14px)); z-index:80; display:flex; align-items:center; gap:6px;">
-    <button type="button" class="audio-pill" id="loadSongBtn" style="position:static; padding:8px 10px;" title="Load your ishq-hai.mp3 file for preview" aria-label="Load MP3 file">MP3</button>
-    <button type="button" class="audio-pill" id="audioPill" style="position:static;" aria-label="Toggle Ishq Hai or fallback melody">
+    <button type="button" class="audio-pill" id="audioPill" style="position:static;" aria-label="Play Ishq Hai" aria-pressed="false">
       <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span id="audioLabel">Play Song</span>
+      <span id="audioLabel">Play Ishq Hai</span>
     </button>
   </div>
 
@@ -1656,204 +1654,42 @@
       }
 
       /* =========================================
-         AUDIO: CUSTOM MP3 (MAIN LYRICS) + FALLBACK MELODY
+         AUDIO: PRE-TRIMMED ISHQ HAI (NATIVE LOOP)
          ========================================= */
-      let ctx = null;
-      let master = null;
-      let isPlaying = false;
-      let loopTimer = null;
-      let beat = 0;
-
       const audioPill = document.getElementById('audioPill');
       const audioLabel = document.getElementById('audioLabel');
       const customAudio = document.getElementById('customAudio');
-      const loadSongBtn = document.getElementById('loadSongBtn');
-      const songFileInput = document.getElementById('songFileInput');
 
-      // Adjust this value (in seconds) if your audio edit enters the main lyrics slightly earlier/later
-      const SONG_START_SECONDS = 28;
-      let usingCustomAudio = true;
-      let customAudioFailed = false;
-      let seekedToLyrics = false;
-
-      function seekToMainLyrics() {
-        if (!customAudio || seekedToLyrics) return;
-        try {
-          if (customAudio.duration && customAudio.duration > SONG_START_SECONDS + 2) {
-            customAudio.currentTime = SONG_START_SECONDS;
-            seekedToLyrics = true;
-          }
-        } catch (err) {}
-      }
-
-      if (customAudio) {
-        customAudio.addEventListener('loadedmetadata', () => seekToMainLyrics());
-        customAudio.addEventListener('ended', () => {
-          try {
-            customAudio.currentTime = (customAudio.duration > SONG_START_SECONDS + 2) ? SONG_START_SECONDS : 0;
-            customAudio.play().catch(() => {});
-          } catch (err) {}
-        });
-        customAudio.addEventListener('error', () => {
-          if (!usingCustomAudio) customAudioFailed = true;
-        });
-      }
-
-      loadSongBtn.addEventListener('click', () => songFileInput.click());
-      songFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const objUrl = URL.createObjectURL(file);
-        seekedToLyrics = false;
-        customAudio.src = objUrl;
-        customAudioFailed = false;
-        usingCustomAudio = true;
-        if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
-        customAudio.play().then(() => {
-          seekToMainLyrics();
-          isPlaying = true;
-          audioPill.classList.add('playing');
-          audioLabel.textContent = 'Ishq Hai';
-          notify('Starting from main lyrics (' + SONG_START_SECONDS + 's)');
-        }).catch(() => notify('Tap Play Song to start audio'));
-      });
-
-      const chords = [
-        [146.83, 220.00, 261.63, 329.63],
-        [116.54, 174.61, 233.08, 293.66],
-        [174.61, 220.00, 261.63, 349.23],
-        [130.81, 196.00, 261.63, 329.63]
-      ];
-      const fluteLine = [
-        440.00, 0, 523.25, 587.33,   523.25, 0, 440.00, 392.00,
-        349.23, 0, 440.00, 523.25,   440.00, 0, 349.23, 0,
-        392.00, 0, 440.00, 523.25,   587.33, 0, 523.25, 440.00,
-        392.00, 0, 349.23, 329.63,   293.66, 0, 0, 0
-      ];
-
-      function playPianoNote(freq, start, dur, vol) {
-        if (!ctx || !master) return;
-        const osc = ctx.createOscillator();
-        const over = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
-        osc.type = 'triangle';
-        over.type = 'sine';
-        osc.frequency.setValueAtTime(freq, start);
-        over.frequency.setValueAtTime(freq * 2, start);
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(1100, start);
-        filter.frequency.exponentialRampToValueAtTime(340, start + dur);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.linearRampToValueAtTime(vol, start + 0.035);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-        const overGain = ctx.createGain();
-        overGain.gain.setValueAtTime(vol * 0.22, start);
-        osc.connect(filter);
-        over.connect(overGain);
-        overGain.connect(filter);
-        filter.connect(gain);
-        gain.connect(master);
-        osc.start(start);
-        over.start(start);
-        osc.stop(start + dur + 0.05);
-        over.stop(start + dur + 0.05);
-      }
-
-      function playFluteNote(freq, start, dur) {
-        if (!ctx || !master || freq <= 0) return;
-        const osc = ctx.createOscillator();
-        const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, start);
-        lfo.type = 'sine';
-        lfo.frequency.setValueAtTime(4.8, start);
-        lfoGain.gain.setValueAtTime(2.6, start);
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc.frequency);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.linearRampToValueAtTime(0.068, start + 0.22);
-        gain.gain.setValueAtTime(0.055, start + Math.max(0.25, dur - 0.35));
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-        osc.connect(gain);
-        gain.connect(master);
-        osc.start(start);
-        lfo.start(start);
-        osc.stop(start + dur + 0.06);
-        lfo.stop(start + dur + 0.06);
-      }
-
-      function scheduleStep() {
-        if (!isPlaying || !ctx || ctx.state !== 'running') return;
-        const now = ctx.currentTime;
-        const stepInBar = beat % 8;
-        const chordIdx = Math.floor((beat % 32) / 8);
-        const chord = chords[chordIdx];
-        if (stepInBar === 0) {
-          chord.forEach((f, idx) => playPianoNote(f, now + idx * 0.06, 3.6, 0.036));
-        }
-        const arpNote = chord[stepInBar % chord.length];
-        playPianoNote(arpNote * (stepInBar >= 4 ? 2 : 1), now, 1.45, 0.032);
-        const fl = fluteLine[beat % fluteLine.length];
-        if (fl > 0) playFluteNote(fl, now + 0.04, 1.35);
-        beat++;
+      function syncAudioControl() {
+        const playing = !customAudio.paused && !customAudio.ended && !customAudio.error;
+        audioPill.classList.toggle('playing', playing);
+        audioPill.setAttribute('aria-pressed', String(playing));
+        audioPill.setAttribute('aria-label', playing ? 'Pause Ishq Hai' : 'Play Ishq Hai');
+        audioLabel.textContent = playing ? 'Pause Ishq Hai' : 'Play Ishq Hai';
       }
 
       function startMelody() {
-        if (customAudio && !customAudioFailed && usingCustomAudio && customAudio.src) {
-          seekToMainLyrics();
-          customAudio.play().then(() => {
-            if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
-            isPlaying = true;
-            audioPill.classList.add('playing');
-            audioLabel.textContent = 'Ishq Hai';
-          }).catch(() => {
-            customAudioFailed = true;
-            startSynthFallback();
-          });
-          return;
-        }
-        startSynthFallback();
+        // Called directly from the guest's tap (not from a delayed animation).
+        // The MP3 is already trimmed; native loop restarts at exactly 0 seconds.
+        customAudio.play().catch(err => {
+          syncAudioControl();
+          if (err.name !== 'AbortError') notify('Tap Play Ishq Hai to start audio');
+        });
       }
 
-      function startSynthFallback() {
-        try {
-          if (!ctx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            ctx = new AC();
-            master = ctx.createGain();
-            master.gain.setValueAtTime(0.75, ctx.currentTime);
-            master.connect(ctx.destination);
-          }
-          if (ctx.state === 'suspended') ctx.resume();
-          if (loopTimer) clearInterval(loopTimer);
-          isPlaying = true;
-          audioPill.classList.add('playing');
-          audioLabel.textContent = 'Melody On';
-          scheduleStep();
-          loopTimer = setInterval(scheduleStep, 440);
-        } catch (err) {}
-      }
-
-      function stopMelody() {
-        isPlaying = false;
-        if (customAudio && !customAudio.paused) customAudio.pause();
-        if (loopTimer) clearInterval(loopTimer);
-        loopTimer = null;
-        audioPill.classList.remove('playing');
-        audioLabel.textContent = 'Play Song';
-      }
+      customAudio.addEventListener('play', syncAudioControl);
+      customAudio.addEventListener('playing', syncAudioControl);
+      customAudio.addEventListener('pause', syncAudioControl);
+      customAudio.addEventListener('ended', syncAudioControl);
+      customAudio.addEventListener('error', syncAudioControl);
+      syncAudioControl();
 
       audioPill.addEventListener('click', () => {
-        if (isPlaying) {
-          stopMelody();
-          notify('Melody paused');
+        if (!customAudio.paused && !customAudio.ended) {
+          customAudio.pause();
+          notify('Music paused');
         } else {
           startMelody();
-          notify('Playing slow romantic melody');
         }
       });
 
