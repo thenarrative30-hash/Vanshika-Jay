@@ -1308,6 +1308,10 @@
 
   <!-- FLOATING SONG / MELODY CONTROLS -->
   <div style="position:fixed; bottom:18px; right:max(14px, calc((100vw - var(--frame-w)) / 2 + 14px)); z-index:80; display:flex; align-items:center; gap:6px;">
+    <button type="button" class="audio-pill" id="autoScrollBtn" style="position:static; padding:8px 11px;" aria-label="Toggle auto scroll" aria-pressed="false" title="Toggle auto scroll">
+      <svg id="autoScrollIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      <span id="autoScrollLabel">Auto Scroll</span>
+    </button>
     <button type="button" class="audio-pill" id="audioPill" style="position:static;" aria-label="Play Ishq Hai" aria-pressed="false">
       <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       <span id="audioLabel">Play Ishq Hai</span>
@@ -1730,6 +1734,11 @@
         setTimeout(() => {
           document.querySelectorAll('#hero .flow').forEach(el => el.classList.add('in'));
         }, 1680);
+        if (startScrollTimer) clearTimeout(startScrollTimer);
+        startScrollTimer = setTimeout(() => {
+          startScrollTimer = null;
+          if (!autoScrolling) startAutoScroll(false);
+        }, 3200);
       }
 
       enterBtn.addEventListener('click', (e) => {
@@ -1822,6 +1831,107 @@
       }
       tickCountdown();
       setInterval(tickCountdown, 1000);
+
+      /* =========================================
+         CINEMATIC AUTO SCROLL ENGINE
+         ========================================= */
+      const autoScrollBtn = document.getElementById('autoScrollBtn');
+      const autoScrollLabel = document.getElementById('autoScrollLabel');
+      const AUTO_SCROLL_SPEED = 42; // pixels per second (gentle cinematic reading pace)
+      let autoScrolling = false;
+      let autoScrollRaf = null;
+      let lastScrollTs = 0;
+      let scrollCarry = 0;
+      let startScrollTimer = null;
+
+      function updateAutoScrollUI() {
+        if (!autoScrollBtn || !autoScrollLabel) return;
+        autoScrollLabel.textContent = autoScrolling ? 'Pause Scroll' : 'Auto Scroll';
+        autoScrollBtn.setAttribute('aria-pressed', String(autoScrolling));
+        autoScrollBtn.style.borderColor = autoScrolling
+          ? 'rgba(224, 190, 122, 0.85)'
+          : 'rgba(176, 137, 67, 0.5)';
+      }
+
+      function autoScrollStep(ts) {
+        if (!autoScrolling) return;
+        if (!lastScrollTs) lastScrollTs = ts;
+        const dt = Math.min(0.05, (ts - lastScrollTs) / 1000);
+        lastScrollTs = ts;
+
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxScroll - 2) {
+          stopAutoScroll(false);
+          return;
+        }
+
+        scrollCarry += AUTO_SCROLL_SPEED * dt;
+        const px = Math.floor(scrollCarry);
+        if (px >= 1) {
+          window.scrollBy({ top: px, left: 0, behavior: 'instant' });
+          scrollCarry -= px;
+        }
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      function startAutoScroll(showMsg) {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 2) return;
+        if (window.scrollY >= maxScroll - 2) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        autoScrolling = true;
+        lastScrollTs = 0;
+        scrollCarry = 0;
+        updateAutoScrollUI();
+        if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+        if (showMsg) notify('Auto scroll on');
+      }
+
+      function stopAutoScroll(showMsg) {
+        if (startScrollTimer) {
+          clearTimeout(startScrollTimer);
+          startScrollTimer = null;
+        }
+        const wasRunning = autoScrolling;
+        autoScrolling = false;
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        updateAutoScrollUI();
+        if (showMsg && wasRunning) notify('Auto scroll paused');
+      }
+
+      if (autoScrollBtn) {
+        autoScrollBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (autoScrolling) {
+            stopAutoScroll(true);
+          } else {
+            startAutoScroll(true);
+          }
+        });
+      }
+
+      // Pause immediately on any manual user scroll gesture so it never fights the guest
+      ['wheel', 'touchmove', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, (e) => {
+          if (evt === 'keydown') {
+            if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) return;
+            if (e.target && e.target.closest && e.target.closest('button, a, input, textarea, select, [role=button]')) return;
+          }
+          if (e.target && e.target.closest && e.target.closest('#autoScrollBtn')) return;
+          if (autoScrolling || startScrollTimer) stopAutoScroll(false);
+        }, { passive: true });
+      });
+
+      // Pause when guest clicks Scroll Down button to avoid double-scrolling
+      const scrollDownBtnRef = document.getElementById('scrollDownBtn');
+      if (scrollDownBtnRef) {
+        scrollDownBtnRef.addEventListener('click', () => stopAutoScroll(false));
+      }
 
       /* =========================================
          COPY PHONE NUMBERS

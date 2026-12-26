@@ -3,6 +3,7 @@
 Complete, ready-to-deploy mobile-first wedding e-invitation featuring:
 - 3D letter envelope opening with an embossed **Shri Ganesha wax stamp**
 - **Ishq Hai** (`ishq-hai.mp3`) pre-trimmed to start right at the main lyrics (original upload 0:40–1:55, smooth fade-in/fade-out, Netflix outro removed) — plays automatically when guests tap the Ganesh stamp!
+- Cinematic auto-scroll starts 3.2 seconds after opening; guests can pause or resume it independently of the song.
 - All 6 custom watercolor illustrations in `assets/`
 - All 7 ceremonies properly detailed with day, tithi, dates, timings, meal notes & map links
 - Live countdown to **Hastmelap** (`29 January 2027, 12:52 PM`) & venue contacts
